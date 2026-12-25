@@ -1,21 +1,21 @@
 ---
 title: Woodfox Coffee
-summary: Website for a young specialty coffee company, now on its own domain and getting ready to launch. Five versions in 2026, from a hand-built page to a production-ready site with packaging concepts, a plainer voice and NFC event cards.
+summary: Website for a young specialty coffee company, now a product-first storefront getting ready to launch. Six versions in 2026, from a hand-built page to a three-page shop with a working cart and checkout closed until launch.
 status: live
-statusNote: Pre-launch · ordering off
+statusNote: Pre-launch · checkout closed
 year: "2026"
 type: Web product · ecommerce
 categories: [web]
-tech: [Astro, TypeScript, CSS, Markdown content, Browser-stored cart, Stripe-ready checkout]
+tech: [Astro, TypeScript, CSS, Data-driven catalog, Browser-stored cart, Stripe-ready checkout]
 links:
   - { label: Visit live site, href: "https://woodfoxcoffee.com/", primary: true }
   - { label: View on GitHub, href: "https://github.com/JRPENA99/woodfox-roasters" }
 cover: ../../assets/projects/woodfox-home.png
-coverAlt: Woodfox Coffee homepage with a full-bleed photo of coffee cherries and the headline "Coffee you can actually taste."
+coverAlt: Woodfox Coffee homepage with the headline "Coffee you can actually taste." over coffee cherries being picked, and three coffee bags marked Coming soon below.
 gallery:
-  - src: ../../assets/projects/woodfox-packaging.png
-    alt: The Woodfox Coffee site showing a Single Origin bag mockup labeled In Development and Not on sale yet, with House Blend No. 01 and Espresso Blend listed below.
-    caption: Packaging concepts, clearly labeled as in development and not on sale.
+  - src: ../../assets/projects/woodfox-storefront-product.png
+    alt: The Single Origin product page with a green concept bag, bag size, grind and quantity options, an Add to cart button and a note that checkout is closed.
+    caption: A product page before launch. Options and cart work; the price and checkout wait for launch.
   - src: ../../assets/build/card-woodfox-event.png
     alt: A Woodfox Coffee event-team NFC card with Save Contact, call, email and website buttons. Contact details replaced with placeholders.
     caption: Shared event-team NFC card. Contact details replaced for this screenshot.
@@ -52,25 +52,36 @@ timeline:
     caption: October 4, 2026. The preview shop.
   - when: Oct 2026
     title: Getting ready to launch
-    current: true
     body: Moved to woodfoxcoffee.com and prepared for production. Packaging mockups replaced the drawn placeholders, the palette shifted to forest, rust and copper, and every page was rewritten in a plainer, more human voice. Online ordering is switched off behind a config flag until payments are approved.
     points:
       - Three packaging concepts, labeled in development and not on sale
       - Copy rewrite with no new factual claims
       - Separate inboxes for general inquiries and orders
       - NFC cards for the owner and a shared event team
+    image: ../../assets/projects/woodfox-v5.png
+    alt: The October 2026 Woodfox Coffee homepage with the headline "Coffee you can actually taste." over coffee cherries.
+    caption: October 2026.
+  - when: Dec 2026
+    title: A storefront, simplified
+    current: true
+    body: Rebuilt around the products and cut down to three main pages. The homepage is now the shop, and visitors can pick options and fill a cart. There are no prices yet and checkout is closed.
+    points:
+      - "Three main pages: Shop, Why Woodfox, Contact. Old links redirect"
+      - Product options and photos driven by one data file
+      - Two products per row on phones
+      - Stripe checkout function written and tested against a simulated Stripe, not deployed
     image: ../../assets/projects/woodfox-home.png
-    alt: The current Woodfox Coffee homepage with the headline "Coffee you can actually taste." over coffee cherries.
-    caption: woodfoxcoffee.com today.
+    alt: The December 2026 Woodfox Coffee homepage, with a shorter hero and three coffee bags marked Coming soon directly below it.
+    caption: woodfoxcoffee.com, December 2026.
 featured: true
 order: 1
 ---
 
 ## Overview
 
-Woodfox Coffee is a young specialty coffee company. The site has to introduce the brand, explain how the coffees are chosen, collect interest before the first release, give wholesale buyers a way in, and, now, sell coffee.
+Woodfox Coffee is a young specialty coffee company. The site has to introduce the brand, explain how the coffees are chosen and, once the first coffees are ready, sell them.
 
-It went through five versions in 2026, shown in the progression above. Each one was a response to what the previous one got wrong.
+It went through six versions in 2026, shown in the progression above. Each one was a response to what the previous one got wrong.
 
 ## The Problem
 
@@ -78,13 +89,14 @@ A roaster that buys by season has a menu that keeps changing. The early versions
 
 ## The Idea
 
-Treat the site as a brand story that rarely changes, plus a small content system for the coffees that changes all the time. Commerce is built but switched off until the business is ready: the shop and cart run in the browser, and payment will happen on a hosted checkout page.
+Put the coffees first and keep everything about them in data, so the lineup can change without touching the layout. The shop and cart run in the browser, and payment will happen on a hosted checkout page once the business is ready.
 
 ## What I Built
 
-- **Information architecture** around how people arrive: Shop, Coffee, Sourcing, About, Wholesale, Contact.
-- **A coffee content collection.** One Markdown file per coffee, with a status (`upcoming`, `available`, `sold-out`) that drives listings and pages.
-- **A shop, built and switched off.** Product pages with size, grind and subscribe-and-save, a browser-stored cart, and a checkout ready to hand off to a hosted provider. It sits behind a config flag, so the live site shows coffees with no prices, cart or checkout until payments are approved.
+- **A three-page structure**: Shop, Why Woodfox, Contact. Earlier versions also had Sourcing, About and Wholesale pages; those were cut, and the old links redirect.
+- **A data-driven catalog.** Each coffee's status, sizes, grinds and photos live in one file that drives the shop, the product pages and the cart.
+- **A shop you can use before launch.** Pick a size, grind and quantity and add it to a browser-stored cart that keeps each combination separate. Coffees say "Coming soon" and "Price at launch", and checkout stays closed.
+- **A checkout function, not deployed yet.** It looks up prices itself instead of trusting the browser, verifies Stripe's signed messages, and refuses live payment keys unless they're explicitly allowed.
 - **Packaging concepts** for three coffees, labeled in development and never presented as product specs.
 - **NFC cards** for the owner and a shared event team. See [NFC Digital Business Cards](/projects/nfc-cards/).
 - **Copy refinement.** Most of the iteration was in the words. "How we choose" became five short principles instead of a paragraph of adjectives.
@@ -92,11 +104,11 @@ Treat the site as a brand story that rarely changes, plus a small content system
 
 ## Ecommerce Considerations
 
-GitHub Pages only serves static files, and a payment provider needs a small piece of server code to create a checkout session securely. The plan is a tiny serverless function that holds the secret key, so the website itself never does. Until that's approved, ordering stays off rather than pretending to work.
+GitHub Pages only serves static files, and a payment provider needs a small piece of server code to create a checkout session securely. That function is now written, with automated tests for the cart and checkout rules, so the secret key never touches the website. It isn't connected to Stripe yet, and the cart says checkout is closed rather than pretending to work.
 
 ## Challenges
 
-- **Restraint.** Coffee branding tends toward the same visual clichés. Most of the design work was removing things.
+- **Restraint.** Coffee branding tends toward the same visual clichés. Most of the design work was removing things, and in December that meant whole pages.
 - **Truthful copy and commerce.** No sourcing claims the business can't stand behind, and no shop that looks like it takes orders when it doesn't.
 - **A build bug worth remembering.** The production build silently dropped all CSS when the project sat inside a redirected folder. The fix was one Vite setting (`preserveSymlinks`); finding it meant comparing dev and production output file by file.
 
@@ -107,5 +119,6 @@ Separating what changes from what doesn't was the best structural decision. Once
 ## What's Next
 
 - Finalize the first three coffees and their packaging
-- Connect the inquiry forms to a form service
-- Approve payments, then switch ordering on
+- Connect the contact form
+- Set real prices and shipping rates, connect Stripe, then open checkout
+- Publish independent lab results once there are real reports to share

@@ -67,13 +67,13 @@ export const repos = [
     name: 'jonathonpena-portfolio',
     description: 'This site. Astro, Markdown content collections, interactive demo interfaces.',
     language: 'Astro',
-    updated: '2026-10',
+    updated: '2026-12',
   },
   {
     name: 'woodfox-roasters',
     description: 'Website and NFC cards for Woodfox Coffee (woodfoxcoffee.com), a young specialty coffee company.',
     language: 'Astro',
-    updated: '2026-10',
+    updated: '2026-12',
   },
   {
     name: 'doromezcal-site',
